@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zixuan Zeng (曾子轩) — CS undergraduate at Shenzhen Technology University. Efficient LLMs, reliable agent systems, competitive programming." />
+<link rel="alternate" hreflang="en" href="https://zixuan.nstarzx.cn/en/" />
+<title>曾子轩 — 个人学术主页</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #22262a;
+    --heading: #1c1f23;
+    --muted: #646b73;
+    --border: #e1e4e8;
+    --link: #2f6fb0;
+    --link-hover: #1d4e80;
+    --soft: #f6f8fa;
+    --tag-bg: #eef4fa;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, Helvetica, Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--link-hover); text-decoration: underline; }
+
+  /* Masthead */
+  .masthead {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+  }
+  .masthead-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: 0.02em;
+  }
+  .nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 14.5px;
+  }
+  .nav a {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .nav a:hover {
+    color: var(--heading);
+    text-decoration: none;
+  }
+  .nav a.lang-switch {
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--link);
+    font-size: 13.5px;
+  }
+
+  /* Two-column AcademicPages layout */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 34px 28px 56px 28px;
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  /* Left author sidebar */
+  .sidebar {
+    width: 245px;
+    flex: 0 0 245px;
+  }
+  .avatar {
+    width: 172px;
+    height: 172px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    object-fit: cover;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .author-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 0 0 4px 0;
+  }
+  .author-bio {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 18px 0;
+  }
+  .author-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .author-links li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 8px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .author-links svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    fill: var(--muted);
+  }
+  .author-links a {
+    color: var(--text);
+  }
+  .author-links a:hover {
+    color: var(--link);
+  }
+
+  /* Right content */
+  .content {
+    flex: 1 1 auto;
+    max-width: 760px;
+    min-width: 0;
+  }
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 0 0 8px 0;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    font-size: 15.5px;
+    color: var(--text);
+    margin: 0 0 4px 0;
+  }
+  .hero-meta {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 4px 0;
+  }
+  .hero-email {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 16px 0;
+    font-family: Consolas, Menlo, "Segoe UI", "Microsoft YaHei", monospace;
+  }
+  .anchor-row {
+    padding: 10px 0 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .anchor-row a {
+    font-weight: 500;
+  }
+  .anchor-row span {
+    margin: 0 10px;
+    color: #c2c8cf;
+  }
+
+  section {
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  p {
+    margin: 0 0 10px 0;
+  }
+
+  /* News list */
+  .news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .news-list li {
+    margin: 7px 0;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .news-date {
+    flex: 0 0 78px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 13.5px;
+    color: var(--link);
+    font-weight: 600;
+  }
+  details.news-archive {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  details.news-archive summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--link);
+    font-weight: 500;
+  }
+  details.news-archive .news-list {
+    margin-top: 8px;
+  }
+
+  /* Research & Projects */
+  .item {
+    margin-bottom: 16px;
+  }
+  .item-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 0 0 3px 0;
+  }
+  .item-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 4px 0;
+  }
+  .item-desc {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    font-size: 12px;
+    background: var(--tag-bg);
+    color: var(--link);
+    border-radius: 3px;
+    margin-right: 4px;
+    font-family: Consolas, Menlo, monospace;
+  }
+
+  /* Honors */
+  .honors-list {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .honors-list li {
+    margin: 5px 0;
+    font-size: 14.5px;
+  }
+  .yr {
+    display: inline-block;
+    width: 72px;
+    color: var(--muted);
+    font-family: Consolas, Menlo, monospace;
+    font-size: 13px;
+  }
+
+  /* Skills */
+  .skills-line {
+    font-size: 13.5px;
+    color: var(--text);
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+    margin: 0;
+  }
+  footer {
+    margin-top: 36px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .masthead-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 18px; }
+    .nav { flex-wrap: wrap; gap: 14px; }
+    .container { flex-direction: column; gap: 20px; padding: 20px 18px 40px; width: 100%; }
+    .sidebar { width: 100%; flex: none; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .avatar { width: 104px; height: 104px; margin: 0 0 6px 0; }
+    .author-bio { margin: 0 0 6px 0; }
+    .author-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .author-links li { margin: 2px 0; }
+    .content { width: 100%; max-width: 100%; }
+    .hero-email { overflow-wrap: anywhere; }
+    .news-list li { flex-direction: column; gap: 0; }
+    .news-date { flex: none; }
+    .skills-line { overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="site-title" href="#top">曾子轩</a>
+    <nav class="nav">
+      <a href="#research">科研经历</a>
+      <a href="#projects">项目经历</a>
+      <a href="#honors">荣誉获奖</a>
+      <a href="#skills">技能</a>
+      <a class="lang-switch" href="en/">English</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top" class="container">
+  <aside class="sidebar">
+    <img class="avatar" src="images/avatar.png" alt="曾子轩头像" />
+    <h2 class="author-name" style="border:0;padding:0;margin:0 0 4px 0;font-size:20px;">曾子轩</h2>
+    <p class="author-bio">深圳技术大学 · 计算机科学与技术<br>2025 级本科生</p>
+    <ul class="author-links">
+      <li>
+        <svg viewBox="0 0 16 16"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5c0 4.1 5.5 10.5 5.5 10.5s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0zm0 7.7a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>
+        <span>Shenzhen, China</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16"><path d="M1.5 3A1.5 1.5 0 0 0 0 4.5v7A1.5 1.5 0 0 0 1.5 13h13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 14.5 3h-13zm.3 1.5h12.4L8 8.6 1.8 4.5zm-.3 1.4 5.9 3.9a1 1 0 0 0 1.2 0l5.9-3.9v5.6H1.5V5.9z"/></svg>
+        <a href="mailto:202500202008@stumail.sztu.edu.cn">Email</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <a href="https://github.com/neutronstar238">GitHub</a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <div class="hero">
+      <h1>曾子轩</h1>
+      <p class="hero-sub">深圳技术大学人工智能学院 · 计算机科学与技术 本科生（2025–2029）</p>
+      <p class="hero-meta">GPA 4.15 / 4.5 · 专业排名 3 / 113 · 深圳技术大学启航奖学金</p>
+      <p class="hero-email">Email: 202500202008 [at] stumail [dot] sztu [dot] edu [dot] cn</p>
+    </div>
+
+    <div class="anchor-row">
+      <a href="#intro">个人简介</a><span>·</span>
+      <a href="#news">最新动态</a><span>·</span>
+      <a href="#research">科研经历</a><span>·</span>
+      <a href="#projects">项目经历</a><span>·</span>
+      <a href="#honors">荣誉获奖</a>
+    </div>
+
+    <section id="intro">
+      <h2>个人简介</h2>
+      <p>我是深圳技术大学人工智能学院计算机科学与技术专业 2025 级本科生（GPA 4.15 / 4.5，排名 3 / 113）。研究与工程兴趣集中在<strong>高效大语言模型（压缩与推理）</strong>、<strong>可靠的智能体（Agent）系统</strong>以及<strong>算法竞赛</strong>。在科研与开源工程之外，我也开发用于高校程序设计竞赛环境的部署工具。</p>
+    </section>
+
+    <section id="news">
+      <h2>最新动态</h2>
+      <ul class="news-list">
+        <li><span class="news-date">[10/2026]</span><span>PR #7 被正式合入 2026 腾讯犀牛鸟开源人才培养计划 tRPC 方向课题仓库，是 20+ 份参赛提交中唯一被合入的方案，并获项目奖金（<a href="https://github.com/raychen911/trpc-agent-service/pull/7">PR #7</a>）</span></li>
+        <li><span class="news-date">[09/2026]</span><span>获腾讯犀牛鸟开源人才培养计划「项目优秀学生证书」</span></li>
+        <li><span class="news-date">[08/2026]</span><span>获第 22 届百度之星程序设计大赛决赛<strong>银奖</strong>（国家级）、第八届码蹄杯本科组国赛<strong>银奖</strong></span></li>
+        <li><span class="news-date">[06/2026]</span><span>获第十七届蓝桥杯 C/C++ B 组<strong>全国三等奖</strong></span></li>
+        <li><span class="news-date">[05/2026]</span><span>获团体程序设计天梯赛全国总决赛<strong>个人三等奖、团队三等奖</strong>；CCPC 广东省赛银奖；蓝桥杯广东省一等奖</span></li>
+      </ul>
+      <details class="news-archive">
+        <summary>2025 年及更早动态（点击展开）</summary>
+        <ul class="news-list">
+          <li><span class="news-date">[04/2026]</span><span>获深圳大学—腾讯云程序设计竞赛二等奖</span></li>
+          <li><span class="news-date">[12/2025]</span><span>CCF CSP 软件能力认证 265 分（全国前 7.14%）；CACC 广东省三等奖</span></li>
+          <li><span class="news-date">[11/2025]</span><span>通过华为 HCIA-AI 认证</span></li>
+          <li><span class="news-date">[07/2024]</span><span>获深圳零一学院颠覆性创新挑战少年营「零一星空少年」称号</span></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="research">
+      <h2>科研经历</h2>
+      <div class="item">
+        <p class="item-title">大模型压缩：层校准子网络提取</p>
+        <p class="item-meta">主要完成人 · 2026.07 – 至今</p>
+        <p class="item-desc">针对冻结大语言模型部署成本高的问题，提出按层校准的神经元重要性评估与深度—宽度联合参数预算分配方法，将大模型压缩为可独立运行的紧凑分类器。</p>
+        <div style="margin-top:5px;"><span class="tag">PyTorch</span><span class="tag">Transformers</span></div>
+      </div>
+      <div class="item">
+        <p class="item-title">基层医疗问答的可靠性识别与分级复核</p>
+        <p class="item-meta">课题负责人 · 2026.10 – 至今</p>
+        <p class="item-desc">探索“小模型初答、大模型按需复核”的两级医疗问答方案，在复核预算受限条件下兼顾回答准确率与风险控制。</p>
+        <div style="margin-top:5px;"><span class="tag">LoRA</span><span class="tag">Medical LLMs</span></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>项目经历</h2>
+      <div class="item">
+        <p class="item-title"><a href="https://github.com/raychen911/trpc-agent-service/pull/7">tRPC-Agent Service：企业级多租户 AI Agent 服务平台</a></p>
+        <p class="item-meta">独立负责 · 2026 腾讯犀牛鸟开源人才培养计划 tRPC 方向 · 2026.08 – 2026.10</p>
+        <p class="item-desc">基于腾讯开源 tRPC-Agent 构建多租户生产运行时：实现 PostgreSQL RLS 隔离、Lease + Fencing Token 无粘性调度、飞书与企业微信双 IM 接入及 Kubernetes 部署包；完整测试 2,435 项通过、行覆盖率 93.46%，成为 20+ 提交中唯一合入主干的 PR #7。</p>
+        <div style="margin-top:5px;"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Kubernetes</span></div>
+      </div>
+      <div class="item">
+        <p class="item-title">教育智能体在高中教学中的应用开发（深圳市格致中学）</p>
+        <p class="item-meta">核心成员 · 2026.03 – 2026.10</p>
+        <p class="item-desc">主导技术路线决策与前后端平台开发，搭建学生端与教师端，接入大模型支撑高中英语读后续写的写作引导、作文评分与反馈润色。</p>
+        <div style="margin-top:5px;"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">DeepSeek</span></div>
+      </div>
+      <div class="item">
+        <p class="item-title"><a href="https://github.com/neutronstar238/CCPCOJ_DT">CCPCOJ_DT：CSGOJ / CCPCOJ 本地部署工作台</a></p>
+        <p class="item-meta">开源维护者 · 1 Star</p>
+        <p class="item-desc">面向高校程序设计竞赛环境的 Windows 部署工具，支持 SSH 自动化、镜像缓存与内网分发、批量更新及 WSL 本地部署。</p>
+        <div style="margin-top:5px;"><span class="tag">Python</span><span class="tag">SSH</span><span class="tag">WSL</span></div>
+      </div>
+    </section>
+
+    <section id="honors">
+      <h2>荣誉获奖</h2>
+      <ul class="honors-list">
+        <li><span class="yr">2026.10</span>腾讯犀牛鸟开源人才培养计划（tRPC 方向）— 唯一合入 PR #7、项目奖金 &amp; 项目优秀学生证书</li>
+        <li><span class="yr">2026.08</span><strong>第 22 届百度之星程序设计大赛决赛 — 银奖（国家级）</strong></li>
+        <li><span class="yr">2026.08</span><strong>第八届码蹄杯程序设计大赛本科组国赛 — 银奖（国家级）</strong></li>
+        <li><span class="yr">2026.06</span><strong>第十七届蓝桥杯软件赛 C/C++ B 组 — 全国三等奖</strong>、广东省一等奖</li>
+        <li><span class="yr">2026.05</span><strong>团体程序设计天梯赛全国总决赛 — 个人三等奖、团队三等奖（国家级）</strong></li>
+        <li><span class="yr">2026.05</span>CCPC 广东省大学生程序设计竞赛 — 银奖（团队二等奖）</li>
+        <li><span class="yr">2026.04</span>深圳大学—腾讯云程序设计竞赛 — 二等奖</li>
+        <li><span class="yr">2025.12</span>CCF CSP 软件能力认证 — <strong>265 分（全国前 7.14%）</strong></li>
+        <li><span class="yr">2025.12</span>第二届 CCF 算法能力大赛（CACC）广东赛区 — 三等奖</li>
+        <li><span class="yr">2025–26</span>深圳技术大学程序设计竞赛 / ACM 迎新赛 / 新苗杯 — 校级一等奖 ×3</li>
+        <li><span class="yr">2025.11</span>华为 HCIA-AI 认证证书</li>
+        <li><span class="yr">2024.07</span>深圳零一学院颠覆性创新挑战少年营 — 「零一星空少年」</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>技能</h2>
+      <p class="skills-line">C/C++ · Python · Go · TypeScript · PyTorch · LoRA · FastAPI · Next.js · PostgreSQL · Redis · Docker · Kubernetes · Linux</p>
+    </section>
+
+    <footer>
+      更新于 2026 年 12 月 · © 曾子轩
+    </footer>
+  </main>
+</div>
+
+</body>
+</html>
