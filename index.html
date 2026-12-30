@@ -65,12 +65,19 @@
     color: var(--heading);
     text-decoration: none;
   }
-  .nav a.lang-switch {
+  html { scroll-behavior: smooth; }
+  .masthead-inner .nav { margin-left: auto; margin-right: 20px; }
+  .lang-switch {
     padding: 3px 10px;
     border: 1px solid var(--border);
     border-radius: 4px;
     color: var(--link);
     font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .lang-switch:hover {
+    text-decoration: none;
+    color: var(--link-hover);
   }
 
   /* Two-column AcademicPages layout */
@@ -298,19 +305,44 @@
   }
 
   @media (max-width: 860px) {
-    .masthead-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 18px; }
-    .nav { flex-wrap: wrap; gap: 14px; }
-    .container { flex-direction: column; gap: 20px; padding: 20px 18px 40px; width: 100%; }
-    .sidebar { width: 100%; flex: none; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-    .avatar { width: 104px; height: 104px; margin: 0 0 6px 0; }
-    .author-bio { margin: 0 0 6px 0; }
-    .author-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-    .author-links li { margin: 2px 0; }
+    .masthead { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .masthead-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 8px; padding: 10px 16px 8px; }
+    .site-title { grid-row: 1; grid-column: 1; font-size: 17px; }
+    .lang-switch { grid-row: 1; grid-column: 2; justify-self: end; padding: 3px 10px; font-size: 13px; }
+    .masthead-inner .nav { grid-row: 2; grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: nowrap; gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; font-size: 14px; }
+    .masthead-inner .nav::-webkit-scrollbar { display: none; }
+    .masthead-inner .nav a { white-space: nowrap; padding: 4px 0; }
+
+    .container { flex-direction: column; gap: 16px; padding: 18px 16px 36px; width: 100%; }
+    .sidebar { width: 100%; flex: none; display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: center; }
+    .avatar { width: 76px; height: 76px; margin: 0; grid-row: span 2; }
+    .sidebar .author-name { margin: 0 !important; font-size: 21px !important; align-self: end; }
+    .author-bio { margin: 2px 0 0 0; font-size: 13px; align-self: start; }
+    .author-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .author-links li { margin: 0; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--soft); font-size: 13px; }
+
     .content { width: 100%; max-width: 100%; }
-    .hero-email { overflow-wrap: anywhere; }
-    .news-list li { flex-direction: column; gap: 0; }
-    .news-date { flex: none; }
-    .skills-line { overflow-wrap: anywhere; }
+    .hero h1 { display: none; }
+    .hero-sub { font-size: 14.5px; }
+    .hero-meta { font-size: 13px; }
+    .hero-email { font-size: 12px; margin-bottom: 12px; overflow-wrap: anywhere; }
+    .anchor-row { display: none; }
+
+    section { margin-bottom: 24px; scroll-margin-top: 92px; }
+    h2 { font-size: 19px; }
+    .news-list li { flex-direction: column; gap: 0; margin: 9px 0; }
+    .news-date { flex: none; font-size: 12.5px; }
+    .item-desc { font-size: 14px; }
+
+    .honors-list { list-style: none; padding-left: 0; }
+    .honors-list li { display: block; position: relative; padding-left: 70px; margin: 7px 0; font-size: 14px; line-height: 1.55; }
+    .yr { position: absolute; left: 0; top: 1px; width: 62px; }
+    .skills-line { font-size: 13px; padding: 10px 12px; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 380px) {
+    .masthead-inner .nav { gap: 14px; font-size: 13.5px; }
+    .honors-list li { padding-left: 64px; font-size: 13.5px; }
+    .yr { width: 56px; }
   }
 </style>
 </head>
@@ -324,8 +356,8 @@
       <a href="#projects">项目经历</a>
       <a href="#honors">荣誉获奖</a>
       <a href="#skills">技能</a>
-      <a class="lang-switch" href="en/">English</a>
     </nav>
+    <a class="lang-switch" href="en/">English</a>
   </div>
 </header>
 
